@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Pengajar — Sholatku, Kewajibanku!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Strict 2-color printable A4 presenter module: Emerald (#0F8B6D) & Amber (#F59E0B) */
+    :root {
+      --primary: #0f8b6d;
+      --primary-dark: #0a634d;
+      --primary-soft: #e2f5ee;
+      --primary-tint: #b8e6d5;
+      --secondary: #f59e0b;
+      --secondary-dark: #b45309;
+      --secondary-deep: #78350f;
+      --secondary-soft: #fef3c7;
+      --cream: #fffbf2;
+      --ink: #0f172a;
+      --ink-soft: #1e293b;
+      --line: #cbd5e1;
+      --font-display: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+      --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 800;
+      color: var(--ink);
+      background: #f1f5f9;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+    .toolbar-title { font-family: var(--font-display); font-size: 1.08rem; display: flex; align-items: center; gap: 8px; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tb-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: none; border-radius: 999px; padding: 8px 16px;
+      font-family: var(--font-display); font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .tb-btn.amber { background: var(--secondary); color: #fff; }
+    .tb-btn.white { background: #fff; color: var(--primary-dark); }
+
+    .page {
+      max-width: 920px;
+      margin: 22px auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 34px 38px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+      border-top: 8px solid var(--primary);
+    }
+
+    .cover-band {
+      background: linear-gradient(135deg, var(--primary-soft), var(--cream));
+      border: 2px solid var(--primary-tint);
+      border-left: 8px solid var(--secondary);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--primary); color: #fff;
+      font-family: var(--font-display); font-size: 0.8rem;
+      letter-spacing: 0.4px; text-transform: uppercase;
+    }
+    .tag.amber { background: var(--secondary-soft); color: var(--secondary-deep); border: 1.5px solid var(--secondary); }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin: 10px 0 4px;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+    .subtitle { margin: 0; font-size: 1.02rem; color: var(--ink); }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      color: var(--primary-dark);
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 3px solid var(--primary-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .meta-item {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+    .meta-item span { display: block; font-size: 0.76rem; color: var(--primary-dark); text-transform: uppercase; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1.5px solid var(--line);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+    }
+    tbody tr:nth-child(even) td { background: #fafafa; }
+
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .box {
+      border: 2px solid var(--primary-tint);
+      background: var(--primary-soft);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+    }
+    .box.amber {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+      color: var(--secondary-deep);
+    }
+    .box h3 { font-family: var(--font-display); margin: 0 0 6px; font-size: 1rem; color: var(--primary-dark); }
+    .box.amber h3 { color: var(--secondary-deep); }
+    .box ul, .box ol { margin: 0; padding-left: 18px; }
+    .box li { margin-bottom: 4px; }
+
+    .slide-card {
+      border: 2px solid var(--line);
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+      background: #fff;
+    }
+    .slide-card.game { border-left-color: var(--secondary); }
+    .sc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .sc-title { font-family: var(--font-display); font-size: 1.06rem; color: var(--ink); }
+    .sc-time {
+      background: var(--secondary-soft);
+      color: var(--secondary-deep);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: var(--font-display);
+    }
+    .sc-row { font-size: 0.91rem; margin: 4px 0; color: var(--ink); }
+    .sc-row strong { color: var(--primary-dark); }
+    .sc-quote {
+      margin: 6px 0 0;
+      padding: 7px 11px;
+      background: var(--cream);
+      border-left: 4px solid var(--secondary);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1.5px solid var(--primary-dark);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+    }
+
+    .checklist { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 7px; }
+    .checklist li {
+      display: flex; align-items: center; gap: 9px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .checklist li.done { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .chk-box {
+      width: 20px; height: 20px; border-radius: 6px;
+      border: 2px solid var(--primary);
+      display: inline-grid; place-items: center; flex-shrink: 0;
+      font-size: 0.78rem; color: #fff;
+    }
+    .checklist li.done .chk-box { background: var(--primary); }
+
+    .badge-ans {
+      display: inline-block;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+    }
+    .badge-ans.sah { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-ans.batal { background: var(--secondary-soft); color: var(--secondary-deep); }
+
+    .svg-ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    @media (max-width: 720px) {
+      .page { margin: 10px; padding: 20px 18px; }
+      .meta-grid, .prep-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page {
+        max-width: none;
+        margin: 0;
+        padding: 8mm 10mm;
+        box-shadow: none;
+        border-radius: 0;
+        border-top: none;
+      }
+      .slide-card, table, .box { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-title">
+      <span data-ico="book" data-size="20"></span>
+      Modul Pengajar · Sholatku, Kewajibanku!
+    </div>
+    <div class="toolbar-actions">
+      <a class="tb-btn white" href="index.html"><span data-ico="play" data-size="16"></span> Buka PPT</a>
+      <button class="tb-btn amber" onclick="window.print()"><span data-ico="printer" data-size="16"></span> Cetak / PDF</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="cover-band">
+      <span class="tag">Modul Presentasi Kelas SD · UAS PAI 2026</span>
+      <h1>Sholatku, Kewajibanku!</h1>
+      <p class="subtitle">Panduan praktis membawakan PPT interaktif 15 slide, naskah bicara, kunci game, dan kunci jawaban evaluasi 10 soal.</p>
+
+      <div class="meta-grid">
+        <div class="meta-item"><span>Judul Laporan</span>Sholatku, Kewajibanku: Edukasi Hukum Sholat bagi Masyarakat</div>
+        <div class="meta-item"><span>Tema Kelompok</span>Hukum Islam: Konsep, Sumber, dan Tujuan (Mazhab Syafi'i)</div>
+        <div class="meta-item"><span>Dosen Pembimbing</span>Sita Isna Malyuna, M.Pd.</div>
+        <div class="meta-item"><span>Institusi & Target</span>Teknik Informatika, UNIROW Tuban · Target +20 poin</div>
+      </div>
+    </section>
+
+    <h2><span data-ico="users" data-size="20"></span> Tim Kelompok</h2>
+    <table>
+      <thead><tr><th>No.</th><th>Nama Anggota</th><th>NIM</th><th>Peran</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Dhoni Prasetya</td><td>1412240028</td><td>Pembuat Projek</td></tr>
+        <tr><td>2</td><td>Cipta Lucky Efendi</td><td>1412240026</td><td>Penyuluhan Masyarakat</td></tr>
+        <tr><td>3</td><td>Achmad Fikri Saputra</td><td>1412240004</td><td>Penyuluhan Masyarakat</td></tr>
+        <tr><td>4</td><td>Achmad Alfin Muzakky</td><td>1412240003</td><td>Pembuat PPT & Evaluasi</td></tr>
+        <tr><td>5</td><td>Mohammad Hilal Musthofa</td><td>1412240055</td><td>Pembuat PPT & Evaluasi</td></tr>
+        <tr><td>6</td><td>Ahmad Hasan Fajrud Dhuha</td><td>1412240008</td><td>Pembuat Laporan</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span data-ico="compass" data-size="20"></span> Persiapan & Pintasan Keyboard</h2>
+    <div class="prep-grid">
+      <div class="box">
+        <h3>Langkah Cepat di Kelas</h3>
+        <ol>
+          <li>Buka <strong>index.html</strong> di Chrome / Edge (100% offline).</li>
+          <li>Tekan <span class="kbd">F</span> untuk layar penuh proyektor.</li>
+          <li>Pastikan izin guru/sekolah & etika dokumentasi foto.</li>
+          <li>Opsional: mulai dengan <strong>Pre-Test</strong> (Slide 13).</li>
+        </ol>
+      </div>
+      <div class="box amber">
+        <h3>Pintasan Keyboard & Durasi</h3>
+        <ul>
+          <li><span class="kbd">←</span> / <span class="kbd">→</span> Pindah slide · <span class="kbd">M</span> Menu · <span class="kbd">H</span> Cover</li>
+          <li><strong>45 menit (lengkap):</strong> Pre-Test + 7 Materi + 4 Game + Post-Test.</li>
+          <li><strong>30 menit (ringkas):</strong> Lewati Game 1 (Slide 10), voting cepat.</li>
+          <li>Pakai tombol <strong>Tips</strong> kanan atas untuk contekan per slide.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2><span data-ico="clock" data-size="20"></span> Alur Waktu (45 Menit)</h2>
+    <table>
+      <thead><tr><th>Sesi</th><th>Slide</th><th>Durasi</th><th>Tujuan Utama</th></tr></thead>
+      <tbody>
+        <tr><td>Pembukaan & Ice Breaking</td><td>1–2</td><td>3 menit</td><td>Sapaan ceria & kenalkan peta petualangan</td></tr>
+        <tr><td>Pre-Test (Awal)</td><td>13</td><td>5 menit</td><td>Ukur nilai awal siswa (10 soal × 10)</td></tr>
+        <tr><td>Materi 1–4</td><td>3–6</td><td>12 menit</td><td>Dalil, 4 hukum sholat, 5 waktu (17 rakaat), 9 wudhu</td></tr>
+        <tr><td>Materi 5–7</td><td>7–9</td><td>10 menit</td><td>Syarat/rukun/batal, praktik 8 gerakan, rukhsah safar/sakit</td></tr>
+        <tr><td>Game 1–4</td><td>10–12, 14</td><td>9 menit</td><td>Tebak kartu, urutkan, pilah cepat, Detektif Sholat</td></tr>
+        <tr><td>Post-Test & Penutup</td><td>13, 15</td><td>6 menit</td><td>Bandingkan kenaikan (+20 poin), diskusi & doa</td></tr>
+      </tbody>
+    </table>
+
+    <h2><span data-ico="book" data-size="20"></span> Naskah Presentasi Per Slide (1–15)</h2>
+    <div id="slide-guide-list"></div>
+
+    <h2><span data-ico="smile" data-size="20"></span> Kunci Kasus — Detektif Sholat (Slide 14)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Kasus Lucu</th><th>Putusan</th><th>Poin Pelajaran</th></tr></thead>
+      <tbody id="detective-key-body"></tbody>
+    </table>
+
+    <h2><span data-ico="target" data-size="20"></span> Kunci 10 Soal Pre-Test & Post-Test (Slide 13)</h2>
+    <p style="margin:0 0 6px;font-size:0.9rem">Rumus skor sesuai laporan: <strong>Skor = Jumlah Jawaban Benar × 10</strong> (skala 100 · tuntas minimal 70 · target kenaikan +20 poin).</p>
+    <table>
+      <thead><tr><th>No.</th><th>Soal (Lampiran Laporan UAS)</th><th>Jawaban Benar</th><th>Kunci</th><th>Pembahasan</th></tr></thead>
+      <tbody id="quiz-key-body"></tbody>
+    </table>
+
+    <h2><span data-ico="checkCircle" data-size="20"></span> Catatan Ilmiah & Checklist Dokumentasi</h2>
+    <div class="box amber" style="margin-bottom:12px">
+      <h3>Konteks Survei Nasional</h3>
+      Alvara Research Center (2019, 1.567 responden di 34 provinsi, dikutip dalam detikHikmah 2026): <strong>38,9%</strong> mengaku selalu sholat lima waktu, <strong>33,8%</strong> sering, <strong>26,8%</strong> kadang-kadang, dan <strong>0,4%</strong> tidak pernah. Data ini mengukur kebiasaan nasional, bukan pemahaman hukum sholat lokal.
+    </div>
+
+    <ul class="checklist" id="doc-checklist">
+      <li><span class="chk-box"></span> Surat pengantar prodi & izin lokasi kegiatan tersedia</li>
+      <li><span class="chk-box"></span> Daftar hadir peserta & skor Pre-Test tercatat sebelum materi</li>
+      <li><span class="chk-box"></span> Foto dokumentasi diambil atas persetujuan peserta/wali</li>
+      <li><span class="chk-box"></span> Skor Post-Test & kenaikan rata-rata dihitung (target +20 poin)</li>
+      <li><span class="chk-box"></span> Serah terima media belajar (PPT interaktif) terdokumentasi</li>
+      <li><span class="chk-box"></span> Bahan video pendek 2 menit siap (masalah 15 dtk, aksi 60 dtk, dampak 30 dtk, penutup 15 dtk)</li>
+    </ul>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    const guides = [
+      { n: 1, title: 'Beranda (Cover)', time: '1 mnt', game: false,
+        focus: 'Sapa siswa dengan ceria, klik Info Kelompok bila perlu perkenalan formal, lalu klik Mulai!',
+        quote: 'Assalamu’alaikum adik-adik hebat! Hari ini kita bertualang belajar Sholatku, Kewajibanku — ada game lucu dan banyak bintang!' },
+      { n: 2, title: 'Peta Belajar (Menu)', time: '1 mnt', game: false,
+        focus: 'Tunjukkan 12 kotak Emerald–Amber: 7 materi, 4 game, dan 1 kuis 10 soal.',
+        quote: 'Setiap selesai satu bagian, kotaknya otomatis dapat tanda centang. Ayo kita mulai dari Materi 1!' },
+      { n: 3, title: 'Kenalan dengan Sholat & Dalil', time: '3 mnt', game: false,
+        focus: 'Rukun Islam ke-2, usia 7 tahun (HR. Abu Dawud 495), QS. Al-Ankabut 45, serta 4 sumber hukum (Al-Qur’an, Sunnah, Ijma’, Qiyas).',
+        quote: 'Siapa di sini umurnya sudah 7 tahun ke atas? Artinya adik-adik sudah siap belajar sholat dengan benar!' },
+      { n: 4, title: '4 Tingkatan Hukum Sholat', time: '3 mnt', game: false,
+        focus: 'Fardhu ’ain (5 waktu), Fardhu kifayah (jenazah), Sunnah muakkad (Idul Fitri/Adha/Witir — Syafi’i; Hanafi: Witir wajib), Sunnah (Dhuha/Tahajud/Rawatib).',
+        quote: 'Fardhu ’ain itu seperti makan siangmu sendiri. Fardhu kifayah seperti piket bersama: kalau sudah diwakili, selesai!' },
+      { n: 5, title: '5 Waktu & Jumlah Rakaat', time: '3 mnt', game: false,
+        focus: 'Klik Subuh → Dzuhur → Ashar → Maghrib → Isya; sebutkan bersama total 2+4+4+3+4 = 17 rakaat sehari.',
+        quote: 'Kita hitung bareng ya: Subuh 2, Dzuhur 4, Ashar 4, Maghrib 3, Isya 4. Totalnya 17 rakaat!' },
+      { n: 6, title: '9 Langkah Wudhu', time: '3 mnt', game: false,
+        focus: 'Bedakan Sunnah (1–4, 8) vs Rukun wajib berurutan (5–7, 9). Akhiri dengan klik tombol Doa Setelah Wudhu.',
+        quote: 'Tirukan gerakan wudhu dari kursi ya! Perhatikan langkah yang berlabel RUKUN tidak boleh terlewat.' },
+      { n: 7, title: 'Syarat, Rukun & Pembatal', time: '3 mnt', game: false,
+        focus: 'Buka 3 tab. Soroti kotak Bukan Pembatal: lupa tasbih rukuk atau tidak angkat tangan saat takbir tetap SAH.',
+        quote: 'Syarat itu disiapkan sebelum sholat, rukun wajib di dalam sholat, pembatal bikin sholat harus diulang.' },
+      { n: 8, title: '8 Urutan Gerakan Sholat', time: '4 mnt', game: false,
+        focus: 'Dalil HR. Bukhari 631. Aktifkan Demo Otomatis sambil mengajak seluruh kelas praktik berdiri bersama.',
+        quote: 'Ayo berdiri sebentar! Kita ikuti urutan 1 sampai 8 pelan-pelan bersama maskot di layar.' },
+      { n: 9, title: 'Keringanan Sholat (Rukhsah)', time: '3 mnt', game: false,
+        focus: 'HR. Bukhari 1117 (berdiri, duduk, berbaring). Uji Simulator Safar: Subuh & Maghrib tak bisa diqashar; hanya Dzuhur–Ashar & Maghrib–Isya yang boleh dijamak.',
+        quote: 'Allah Maha Penyayang! Saat sakit atau safar jauh tetap dimudahkan, tapi sholat tidak boleh ditinggalkan.' },
+      { n: 10, title: 'Game 1: Tebak-Tebakan Kartu', time: '2 mnt', game: true,
+        focus: 'Bacakan petunjuk sebelum klik kartu. Kunci: Wudhu, Maghrib, Subuh, Al-Fatihah, Sholat Jenazah, Sambil Duduk.',
+        quote: 'Angkat tangan yang tahu jawabannya dulu, baru kita balik kartunya bareng-bareng!' },
+      { n: 11, title: 'Game 2: Urutkan Gerakan', time: '2 mnt', game: true,
+        focus: 'Panggil siswa bergantian menyusun urutan 1–8 atau gunakan tab Cepat (4 soal).',
+        quote: 'Siapa berani maju menyusun urutan gerakan berikutnya?' },
+      { n: 12, title: 'Game 3: Pilah Cepat', time: '2 mnt', game: true,
+        focus: 'Bagi kelas menjadi 2 tim (Tim Emerald vs Tim Amber) untuk berebut jawaban Ronde 1 & Ronde 2.',
+        quote: 'Tim Emerald dan Tim Amber siap adu cepat? Lihat kartunya, masuk keranjang mana?' },
+      { n: 13, title: 'Kuis Utama 10 Soal', time: '5 mnt', game: true,
+        focus: 'Pilih Pre-Test (awal), Latihan (dengan pembahasan), atau Post-Test (akhir). Skor = Benar × 10; target kenaikan +20 poin.',
+        quote: 'Kita uji kepintaran bareng! Ingat nilainya disimpan otomatis supaya kelihatan peningkatannya.' },
+      { n: 14, title: 'Game 4 (Lucu): Detektif Sholat', time: '3 mnt', game: true,
+        focus: 'Bacakan 8 kasus lucu Budi dkk. dengan suara ekspresif; minta kelas teriak SAH atau BATAL sebelum stempel dibanting.',
+        quote: 'Sekarang kita jadi Detektif Sholat! Dengar kasusnya baik-baik, lalu teriak bareng: SAH atau BATAL!' },
+      { n: 15, title: 'Penutup & Diskusi', time: '2 mnt', game: false,
+        focus: 'Sampaikan pesan utama, bahas 4 pertanyaan diskusi, lalu tutup dengan doa bersama.',
+        quote: 'Kenali hukumnya, penuhi syarat dan rukunnya, dan jaga sholat lima waktu. Terima kasih adik-adik hebat!' }
+    ];
+
+    document.querySelectorAll('[data-ico]').forEach(el => {
+      el.innerHTML = Icons.svg(el.dataset.ico, Number(el.dataset.size) || 18);
+    });
+
+    document.getElementById('slide-guide-list').innerHTML = guides.map(g => `
+      <div class="slide-card ${g.game ? 'game' : ''}">
+        <div class="sc-head">
+          <span class="sc-title">Slide ${g.n} · ${g.title}</span>
+          <span class="sc-time">${g.time}</span>
+        </div>
+        <div class="sc-row"><strong>Poin & Aksi:</strong> ${g.focus}</div>
+        <div class="sc-quote">“${g.quote}”</div>
+      </div>
+    `).join('');
+
+    document.getElementById('detective-key-body').innerHTML = APP_DATA.detectiveCases.map(c => `
+      <tr>
+        <td>${c.num}</td>
+        <td><strong>${c.title}</strong> (${c.who})</td>
+        <td><span class="badge-ans ${c.answer}">${c.answer.toUpperCase()}</span></td>
+        <td>${c.tag} — ${c.punch}</td>
+      </tr>
+    `).join('');
+
+    const letters = ['A', 'B', 'C'];
+    document.getElementById('quiz-key-body').innerHTML = APP_DATA.reportQuiz.map(q => `
+      <tr>
+        <td>${q.num}</td>
+        <td>${q.q}</td>
+        <td>${q.options[q.answer]}</td>
+        <td><strong>${letters[q.answer]}</strong></td>
+        <td>${q.explain}</td>
+      </tr>
+    `).join('');
+
+    document.querySelectorAll('#doc-checklist li').forEach(li => {
+      li.addEventListener('click', () => {
+        li.classList.toggle('done');
+        li.querySelector('.chk-box').innerHTML = li.classList.contains('done') ? Icons.svg('check', 13) : '';
+      });
+    });
+  </script>
+</body>
+</html>
